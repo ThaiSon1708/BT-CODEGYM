@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check 2 so than thiet</title>
+</head>
+<body>
+    <h3>Nhap 2 so nguyen duong</h3>
+    <input id="so1" type="number" placeholder="So thu 1">
+    <input id="so2" type="number" placeholder="So thu 2">
+    <button onclick="kiemTra()">Check</button>
+    <p id="ketQua"></p>
+    <script>
+        function tongUoc(n) {
+      let tong = 0;
+      for (let i = 1; i < n; i++) {
+        if (n % i === 0) {
+          tong += i;
+        }
+      }
+      return tong;
+    }
+    function kiemTra() {
+      let a = parseInt(document.getElementById("so1").value);
+      let b = parseInt(document.getElementById("so2").value);
+
+      let CapThanThiet = (tongUoc(a) === b) && (tongUoc(b) === a);
+      document.getElementById("ketQua").innerText = CapThanThiet ? "Cap so than thiet." : "Khong phai cap so than thiet.";
+    }
+    </script>
+</body>
+</html>

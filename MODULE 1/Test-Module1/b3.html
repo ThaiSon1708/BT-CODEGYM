@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quản lý sách</title>
+  <style>
+    body { font-family: Arial; margin: 20px; background-color: #f9f9f9; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; background: #fff; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+    th { background-color: #eee; }
+    input, button { margin: 5px; padding: 6px; }
+    .form-group { margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <h2>📚 Quản lý sách</h2>
+
+  <table id="bookTable">
+    <tr>
+      <th>Mã số sách</th>
+      <th>Tên sách</th>
+      <th>Năm xuất bản</th>
+      <th>Số quyển</th>
+      <th>Tình trạng</th>
+      <th>Thao tác</th>
+    </tr>
+  </table>
+
+  <div class="form-group">
+    <input id="ma" placeholder="Mã số sách (VD: 12345)">
+    <input id="ten" placeholder="Tên sách">
+    <input id="nam" type="number" placeholder="Năm xuất bản">
+    <input id="so" type="number" placeholder="Số quyển">
+    <button onclick="themSachMoi()">Thêm sách mới</button>
+    <button onclick="hienThiSachNhieu()">📦 Sách nhiều nhất</button>
+  </div>
+
+  <script>
+        let danhSach = JSON.parse(localStorage.getItem("danhSach")) || [];
+    // Lấy danh sách sách từ LocalStorage nếu có, nếu không thì khởi tạo mảng rỗng
+
+    function validate(ma, nam) {
+    return /^[1-5][0-9]{4}$/.test(ma) && nam.toString().length === 4;
+    // Kiểm tra mã sách: bắt đầu từ 1–5, theo sau là 4 chữ số
+    // Kiểm tra năm xuất bản có đúng 4 chữ số
+    }
+
+    function luuDuLieu() {
+    localStorage.setItem("danhSach", JSON.stringify(danhSach));
+    // Lưu danh sách sách vào LocalStorage dưới dạng chuỗi JSON
+    }
+
+    function hienThi() {
+    const table = document.getElementById("bookTable");
+    table.innerHTML = `
+        <tr>
+        <th>Mã số sách</th>
+        <th>Tên sách</th>
+        <th>Năm xuất bản</th>
+        <th>Số quyển</th>
+        <th>Tình trạng</th>
+        <th>Thao tác</th>
+        </tr>
+    `;
+    // Tạo lại phần tiêu đề bảng mỗi lần hiển thị
+
+    danhSach.forEach((sach, index) => {
+        table.innerHTML += `
+        <tr>
+            <td>${sach.ma}</td>
+            <td>${sach.ten}</td>
+            <td>${sach.nam}</td>
+            <td>${sach.so}</td>
+            <td>${sach.so > 0 ? "✅ Còn" : "❌ Hết"}</td>
+            <td>
+            <button onclick="themSoLuong(${index})">➕ Thêm</button>
+            <button onclick="muonSach(${index})">📥 Mượn</button>
+            <button onclick="traSach(${index})">📤 Trả</button>
+            <button onclick="xoaSach(${index})">🗑️ Xóa</button>
+            </td>
+        </tr>
+        `;
+        // Với mỗi sách, tạo một dòng hiển thị và gắn các nút thao tác
+    });
+    }
+
+    function themSachMoi() {
+    let ma = document.getElementById("ma").value;
+    let ten = document.getElementById("ten").value;
+    let nam = parseInt(document.getElementById("nam").value);
+    let so = parseInt(document.getElementById("so").value);
+
+    if (!validate(ma, nam)) {
+        alert("❌ Dữ liệu không hợp lệ. Vui lòng nhập lại.");
+        return;
+    }
+
+    danhSach.push({ ma, ten, nam, so, daMuon: 0 });
+    // Thêm sách mới vào danh sách, khởi tạo daMuon = 0
+
+    luuDuLieu();
+    hienThi();
+    }
+
+    function themSoLuong(index) {
+    let them = parseInt(prompt("Thêm bao nhiêu quyển?"));
+    if (them > 0) {
+        danhSach[index].so += them;
+        luuDuLieu();
+        hienThi();
+    }
+    }
+
+    function muonSach(index) {
+    let sach = danhSach[index];
+    let muon = parseInt(prompt("Mượn bao nhiêu quyển?"));
+    if (muon > 0 && muon <= sach.so) {
+        sach.so -= muon;
+        sach.daMuon += muon;
+        // Giảm số quyển hiện có, tăng số đã mượn
+
+        luuDuLieu();
+        hienThi();
+    } else {
+        alert("❌ Không đủ sách để mượn.");
+    }
+    }
+
+    function traSach(index) {
+    let sach = danhSach[index];
+
+    // Đảm bảo daMuon tồn tại
+    if (typeof sach.daMuon !== "number") {
+        sach.daMuon = 0;
+    }
+
+    let tra = parseInt(prompt(`Trả bao nhiêu quyển? (Đã mượn: ${sach.daMuon})`));
+    if (tra > 0 && tra <= sach.daMuon) {
+        sach.so += tra;
+        sach.daMuon -= tra;
+        // Trả đúng số đã mượn, cập nhật lại số quyển và daMuon
+
+        luuDuLieu();
+        hienThi();
+    } else {
+        alert("❌ Bạn không thể trả quá số đã mượn.");
+    }
+    }
+
+    function xoaSach(index) {
+    if (confirm("Bạn có chắc muốn xóa sách này không?")) {
+        danhSach.splice(index, 1);
+        // Xóa sách khỏi danh sách theo chỉ số
+
+        luuDuLieu();
+        hienThi();
+    }
+    }
+
+    function hienThiSachNhieu() {
+    if (danhSach.length === 0) return;
+
+    let max = Math.max(...danhSach.map(s => s.so));
+    // Tìm số lượng sách lớn nhất
+
+    let sachNhieu = danhSach.filter(s => s.so === max);
+    alert("📌 Sách có số quyển nhiều nhất:\n" + sachNhieu.map(s => `${s.ten} (${s.so} quyển)`).join("\n"));
+    }
+
+    hienThi();
+    // Gọi hàm hiển thị khi trang vừa tải
+    </script>
+</body>
+</html>

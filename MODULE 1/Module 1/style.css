@@ -1,0 +1,156 @@
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: linear-gradient(to right, #fff3e0, #ffe0b2);
+  padding: 20px;
+  color: #333;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+h1 {
+  text-align: center;
+  color: #e67e22;
+  margin-bottom: 20px;
+}
+
+/* Form nhập */
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.form label {
+  grid-column: span 2;
+  text-align: left;
+  font-weight: bold;
+  color: #d35400;
+}
+
+.form input {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  grid-column: span 2;
+}
+
+.form button {
+  grid-column: span 2;
+  padding: 12px;
+  background: #e67e22;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.form button:hover { background: #d35400; }
+
+/* Search */
+.search {
+  margin: 20px 0;
+  text-align: center;
+}
+.search input {
+  width: 300px;
+  padding: 10px;
+  border: 2px solid #e67e22;
+  border-radius: 30px;
+  text-align: center;
+}
+
+/* Bảng sản phẩm */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+table th, table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+}
+table th {
+  background: #f39c12;
+  color: #fff;
+}
+table tr:hover {
+  background: #fdf2e9;
+  cursor: pointer;
+}
+table img {
+  width: 60px;
+  height: 60px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+/* Nút hành động */
+.btn {
+  padding: 6px 10px;
+  margin: 2px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #fff;
+}
+.btn-edit { background: #3498db; }
+.btn-delete { background: #e74c3c; }
+.btn-edit:hover { background: #2e86c1; }
+.btn-delete:hover { background: #c0392b; }
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+  background: #fff;
+  margin: 5% auto;
+  padding: 20px;
+  border-radius: 12px;
+  width: 400px;
+  text-align: center;
+  position: relative;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.close {
+  position: absolute;
+  top: 10px; right: 15px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #e74c3c;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* (thêm vào style.css nếu cần) */
+.modal-content p { margin: 8px 0; font-size: 15px; color: #333; }
+#modalDesc { text-align: left; }
+#modalDescText { font-weight: normal; color: #444; margin-left: 6px; }

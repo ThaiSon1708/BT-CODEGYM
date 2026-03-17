@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h3>Nhap mang so nguyen</h3>
+    <input id="arrayInput" type="text" placeholder="Nhap so">
+    <button onclick="tinhTB()">Tinh</button>
+    <p id="ketQua"></p>
+    <script>
+        function tinhTB() {
+            let input = document.getElementById("arrayInput").value;
+            let arr = input.split(",").map(Number);
+            let tong = 0;
+            let dem = 0;
+            for (let i = 0; i < arr.length; i += 2) {
+        if (arr[i] % 2 !== 0) {
+          tong += arr[i];
+          dem++;
+        }
+      }
+
+      let ketQua = dem > 0 ? tong / dem : "Khong co so le o vi tri chan";
+      document.getElementById("ketQua").innerText = "Ket qua: " + ketQua;
+    }
+    </script>
+</body>
+</html>
